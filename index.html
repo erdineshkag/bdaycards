@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="logo_data.js"></script>
+  <title>Allegiance Academy — Teacher Birthday Card Studio</title>
+  <meta name="description" content="Create stunning personalized birthday cards for Allegiance Academy teachers. Customize with your name, nickname, and message." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient particles background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <canvas id="star-canvas"></canvas>
+  </div>
+
+  <!-- ───── HEADER ───── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img id="hdr-logo" alt="Allegiance Academy Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Allegiance Academy</span>
+          <span class="brand-sub">✦ Birthday Card Studio ✦</span>
+        </div>
+      </div>
+      <div class="header-pill">
+        <span class="pill-dot"></span>
+        Teacher Edition 🎂
+      </div>
+    </div>
+  </header>
+
+  <!-- ───── HERO STRIP ───── -->
+  <div class="hero-strip">
+    <p class="hero-text">Design a beautiful birthday card for your favourite teacher — fill in the details and watch it come alive!</p>
+  </div>
+
+  <!-- ───── MAIN ───── -->
+  <main class="main-layout">
+
+    <!-- LEFT PANEL: Controls -->
+    <aside class="controls-panel glass-panel">
+
+      <div class="cp-section">
+        <h2 class="cp-title"><span class="cp-title-icon">✏️</span> Personalise the Card</h2>
+      </div>
+
+      <!-- Teacher Name -->
+      <div class="field-group">
+        <label class="field-label" for="inp-name">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Teacher's Full Name
+        </label>
+        <div class="input-wrap">
+          <input type="text" id="inp-name" class="field-input" placeholder="e.g. Ms. Sarah Johnson" maxlength="42" autocomplete="off" />
+          <span class="input-glow"></span>
+        </div>
+      </div>
+
+      <!-- Nickname -->
+      <div class="field-group">
+        <label class="field-label" for="inp-nick">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Birthday Nickname
+        </label>
+        <div class="input-wrap">
+          <input type="text" id="inp-nick" class="field-input" placeholder='e.g. "The Math Magician"' maxlength="36" autocomplete="off" />
+          <span class="input-glow"></span>
+        </div>
+        <p class="field-hint">A fun title just for today! ✨</p>
+      </div>
+
+      <!-- Subject -->
+      <div class="field-group">
+        <label class="field-label" for="inp-subject">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Subject / Department
+        </label>
+        <div class="input-wrap">
+          <input type="text" id="inp-subject" class="field-input" placeholder="e.g. Mathematics" maxlength="32" autocomplete="off" />
+          <span class="input-glow"></span>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="field-group">
+        <label class="field-label" for="inp-msg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Personal Birthday Message
+        </label>
+        <div class="input-wrap">
+          <textarea id="inp-msg" class="field-input field-textarea" placeholder="Write something heartfelt…" maxlength="130" rows="3"></textarea>
+          <span class="input-glow"></span>
+        </div>
+        <p class="char-counter"><span id="char-num">0</span> / 130</p>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <!-- Vibe Picker -->
+      <div class="field-group">
+        <label class="field-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          Birthday Vibe
+        </label>
+        <div class="vibe-grid" id="vibe-grid">
+          <button class="vibe-btn active" data-emoji="🎂 🎈 🎉" title="Classic Party">🎂🎈🎉<span>Classic</span></button>
+          <button class="vibe-btn" data-emoji="🌸 🌟 💫" title="Sweet Blossom">🌸🌟💫<span>Blossom</span></button>
+          <button class="vibe-btn" data-emoji="🎊 ✨ 🥳" title="Grand Fiesta">🎊✨🥳<span>Fiesta</span></button>
+          <button class="vibe-btn" data-emoji="👑 💎 🥂" title="Royalty">👑💎🥂<span>Royal</span></button>
+          <button class="vibe-btn" data-emoji="🌺 🦋 🌈" title="Bloom">🌺🦋🌈<span>Bloom</span></button>
+          <button class="vibe-btn" data-emoji="🍰 🎁 🎶" title="Cozy Vibes">🍰🎁🎶<span>Cozy</span></button>
+        </div>
+      </div>
+
+      <!-- Theme Picker -->
+      <div class="field-group">
+        <label class="field-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          Card Theme
+        </label>
+        <div class="theme-row" id="theme-row">
+          <button class="theme-chip active" data-theme="allegiance" style="--c1:#1a0633;--c2:#6d28d9;">
+            <span class="chip-swatch"></span>Allegiance
+          </button>
+          <button class="theme-chip" data-theme="ember" style="--c1:#3b1200;--c2:#ea580c;">
+            <span class="chip-swatch"></span>Ember
+          </button>
+          <button class="theme-chip" data-theme="midnight" style="--c1:#020617;--c2:#3b82f6;">
+            <span class="chip-swatch"></span>Midnight
+          </button>
+          <button class="theme-chip" data-theme="rose" style="--c1:#3b0020;--c2:#ec4899;">
+            <span class="chip-swatch"></span>Rose
+          </button>
+          <button class="theme-chip" data-theme="forest" style="--c1:#052e16;--c2:#22c55e;">
+            <span class="chip-swatch"></span>Forest
+          </button>
+          <button class="theme-chip" data-theme="galaxy" style="--c1:#05001a;--c2:#a855f7;">
+            <span class="chip-swatch"></span>Galaxy
+          </button>
+        </div>
+      </div>
+
+      <!-- Confetti Toggle -->
+      <div class="field-group toggle-row">
+        <span class="field-label" style="margin-bottom:0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 6 6M9 3l6 6M3 6l6 6M3 9l6 6M14 3l-4 7h3l-4 7"/></svg>
+          Confetti Rain
+        </span>
+        <label class="toggle" for="toggle-confetti">
+          <input type="checkbox" id="toggle-confetti" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+
+      <!-- Actions -->
+      <div class="cp-actions">
+        <button class="btn-primary" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          PNG Card
+        </button>
+        <button class="btn-ghost" id="btn-reset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.46"/></svg>
+          Reset
+        </button>
+      </div>
+      <button class="btn-gif" id="btn-gif">
+        <span class="btn-gif-icon">🎞️</span>
+        Download Animated GIF — All 6 Themes
+        <span class="btn-gif-badge">NEW</span>
+      </button>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Live Preview -->
+    <section class="preview-panel">
+      <div class="preview-label">
+        <span class="live-dot"></span> Live Preview
+      </div>
+
+      <div class="card-stage">
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- ══════════ BIRTHDAY CARD ══════════ -->
+        <article class="bday-card" id="bday-card" data-theme="allegiance">
+
+          <!-- Animated shimmer border -->
+          <div class="card-shimmer-border"></div>
+
+          <!-- Card inner glow rings -->
+          <div class="card-glow-ring ring-1"></div>
+          <div class="card-glow-ring ring-2"></div>
+
+          <!-- Sparkle dots scattered on card -->
+          <div class="card-sparks" aria-hidden="true">
+            <span class="spark sp1">✦</span>
+            <span class="spark sp2">⋆</span>
+            <span class="spark sp3">✦</span>
+            <span class="spark sp4">⋆</span>
+            <span class="spark sp5">✦</span>
+            <span class="spark sp6">✦</span>
+            <span class="spark sp7">⋆</span>
+            <span class="spark sp8">✦</span>
+          </div>
+
+          <!-- TOP WAVE / HEADER SECTION -->
+          <div class="card-header-area">
+            <div class="card-wave-bg"></div>
+
+            <!-- Floating dots decoration -->
+            <div class="float-dots">
+              <span class="fd fd1"></span><span class="fd fd2"></span>
+              <span class="fd fd3"></span><span class="fd fd4"></span>
+              <span class="fd fd5"></span><span class="fd fd6"></span>
+            </div>
+
+            <!-- School Logo & Name -->
+            <div class="card-brand">
+              <div class="card-logo-circle">
+                <img id="card-logo-top" alt="Allegiance Academy" class="card-logo-img" />
+              </div>
+              <div class="card-brand-text">
+                <span class="card-brand-name">Allegiance Academy</span>
+                <span class="card-brand-tagline">Est. with Pride &amp; Purpose</span>
+              </div>
+            </div>
+
+            <!-- Main Vibes -->
+            <div class="card-vibe-emojis" id="card-emojis">🎂 🎈 🎉</div>
+
+          </div>
+
+          <!-- WISHES SECTION -->
+          <div class="card-wishes-block">
+            <p class="wishes-word wishes-happy">Happy</p>
+            <p class="wishes-word wishes-bday">Birthday!</p>
+            <div class="wishes-ornament">
+              <span class="orn-line"></span>
+              <span class="orn-icon">✦</span>
+              <span class="orn-line"></span>
+            </div>
+          </div>
+
+          <!-- TEACHER SPOTLIGHT -->
+          <div class="card-spotlight">
+            <!-- Nickname Badge -->
+            <div class="spotlight-badge" id="prev-nick">✨ The Birthday Star ✨</div>
+
+            <!-- Name -->
+            <h2 class="spotlight-name" id="prev-name">Teacher's Name</h2>
+
+            <!-- Subject pill -->
+            <div class="spotlight-subject-wrap">
+              <span class="subject-pill" id="prev-subject">Subject · Department</span>
+            </div>
+          </div>
+
+          <!-- MESSAGE AREA -->
+          <div class="card-msg-area">
+            <div class="msg-quote-mark">"</div>
+            <p class="card-msg-text" id="prev-msg">
+              Wishing you a day as wonderful and inspiring as you are. Thank you for everything you do! 🎉
+            </p>
+          </div>
+
+          <!-- CARD FOOTER -->
+          <div class="card-footer">
+            <div class="footer-ornament">
+              <span class="fo-line"></span>
+              <img id="card-logo-foot" alt="" class="fo-logo" />
+              <span class="fo-line"></span>
+            </div>
+            <p class="footer-from">With love &amp; gratitude from <strong>Allegiance Academy</strong> 💜🔥</p>
+            <p class="footer-date" id="prev-date"></p>
+          </div>
+
+          <!-- Bottom wave decoration -->
+          <div class="card-bottom-wave"></div>
+
+        </article>
+        <!-- ══════════ END CARD ══════════ -->
+
+      </div><!-- .card-stage -->
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-bar" id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-text">Done!</span>
+  </div>
+
+  <!-- GIF Progress Overlay -->
+  <div class="gif-overlay" id="gif-overlay">
+    <div class="gif-progress-box">
+      <div class="gif-spinner"></div>
+      <h3 class="gif-title">Creating Animated GIF</h3>
+      <p class="gif-status" id="gif-status">Preparing…</p>
+      <div class="gif-bar-wrap"><div class="gif-bar" id="gif-bar"></div></div>
+      <p class="gif-sub">Capturing all 6 themes — please wait ✨</p>
+      <div class="gif-themes-row" id="gif-themes-row">
+        <span class="gt" data-t="allegiance">Allegiance</span>
+        <span class="gt" data-t="ember">Ember</span>
+        <span class="gt" data-t="midnight">Midnight</span>
+        <span class="gt" data-t="rose">Rose</span>
+        <span class="gt" data-t="forest">Forest</span>
+        <span class="gt" data-t="galaxy">Galaxy</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
